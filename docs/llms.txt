@@ -1,0 +1,7 @@
+# AI-Act & KR-AI-Basic-Act Compliance Gate (GitHub Action)
+
+> 100% offline Node 20 GitHub Action for AIBOM generation and EU AI Act (Art. 50 / Annex III) + Korea AI Basic Act CI/CD compliance gating.
+
+- Live Simulator: https://ontechnologyco.github.io/ai-act-compliance-gate/
+- GitHub Repository: https://github.com/OnTechnologyCo/ai-act-compliance-gate
+- Release v1.0.0 (@v1): https://github.com/OnTechnologyCo/ai-act-compliance-gate/releases/tag/v1.0.0

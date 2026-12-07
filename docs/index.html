@@ -1,0 +1,165 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>AI-Act &amp; KR-AI-Basic-Act Compliance Gate — Live AIBOM &amp; CI Scanner</title>
+  <meta name="description" content="100% offline GitHub Action and live browser simulator for AIBOM generation, EU AI Act (Art. 50 / Annex III), and Korea AI Basic Act CI/CD compliance." />
+  <link rel="canonical" href="https://ontechnologyco.github.io/ai-act-compliance-gate/" />
+  <script type="application/ld+json">
+  {
+    "@context": "https://schema.org",
+    "@type": "SoftwareApplication",
+    "name": "AI-Act & KR-AI-Basic-Act Compliance Gate",
+    "applicationCategory": "DeveloperApplication",
+    "operatingSystem": "GitHub Actions (Node 20), Web",
+    "softwareVersion": "1.0.0",
+    "url": "https://ontechnologyco.github.io/ai-act-compliance-gate/",
+    "downloadUrl": "https://github.com/OnTechnologyCo/ai-act-compliance-gate/releases/tag/v1.0.0",
+    "offers": [
+      { "@type": "Offer", "name": "Open-Core (MIT)", "price": "0", "priceCurrency": "USD" },
+      { "@type": "Offer", "name": "Enterprise Org Pack", "price": "99", "priceCurrency": "USD" }
+    ]
+  }
+  </script>
+  <style>
+    :root { --bg:#0b1120; --panel:#131c31; --panel2:#0f172a; --border:#27354f; --text:#f8fafc; --muted:#94a3b8; --accent:#38bdf8; --ok:#22c55e; --warn:#f59e0b; --err:#ef4444; }
+    * { box-sizing:border-box; }
+    body { margin:0; font-family:-apple-system,BlinkMacSystemFont,"Segoe UI",Inter,sans-serif; background:var(--bg); color:var(--text); line-height:1.55; }
+    a { color:var(--accent); text-decoration:none; }
+    a:hover { text-decoration:underline; }
+    .wrap { max-width:1080px; margin:0 auto; padding:20px; }
+    header { display:flex; justify-content:space-between; align-items:center; flex-wrap:wrap; gap:12px; padding-bottom:16px; border-bottom:1px solid var(--border); }
+    .brand { font-weight:800; font-size:19px; display:flex; align-items:center; gap:10px; }
+    .badge { padding:3px 10px; border-radius:999px; font-size:11px; font-weight:700; background:rgba(56,189,248,.16); color:var(--accent); border:1px solid rgba(56,189,248,.35); }
+    .btn, button { font:inherit; padding:8px 14px; border-radius:8px; border:1px solid var(--border); background:var(--panel); color:var(--text); font-weight:600; font-size:13px; cursor:pointer; }
+    .btn.primary, button.primary { background:linear-gradient(135deg,#0284c7,#7c3aed); border-color:transparent; color:#fff; }
+    .row { display:flex; gap:8px; flex-wrap:wrap; margin:14px 0; align-items:center; }
+    .grid { display:grid; grid-template-columns:1fr 1fr; gap:16px; }
+    @media (max-width:860px) { .grid { grid-template-columns:1fr; } }
+    .card { background:var(--panel); border:1px solid var(--border); border-radius:14px; padding:16px; margin-bottom:16px; }
+    .card h2 { margin:0 0 10px; font-size:15px; }
+    textarea { width:100%; min-height:110px; border-radius:10px; border:1px solid var(--border); background:var(--panel2); color:var(--text); padding:10px; font-family:ui-monospace,Consolas,monospace; font-size:12px; margin-bottom:10px; }
+    .kpis { display:grid; grid-template-columns:repeat(3,1fr); gap:10px; margin-bottom:12px; }
+    .kpi { background:var(--panel2); border:1px solid var(--border); border-radius:10px; padding:10px; }
+    .kpi span { display:block; font-size:11px; color:var(--muted); }
+    .kpi strong { display:block; font-size:20px; margin-top:2px; color:var(--accent); }
+    pre { background:var(--panel2); border:1px solid var(--border); border-radius:10px; padding:12px; font-size:12px; overflow:auto; max-height:260px; white-space:pre-wrap; margin:0; }
+    footer { padding:16px 0 28px; border-top:1px solid var(--border); display:flex; justify-content:space-between; flex-wrap:wrap; gap:10px; font-size:12px; color:var(--muted); }
+  </style>
+</head>
+<body>
+  <div class="wrap">
+    <header>
+      <div class="brand">
+        <span>AI-Act &amp; KR-AI-Basic-Act Gate</span>
+        <span class="badge">GitHub Action v1 &middot; 100% Offline</span>
+      </div>
+      <div>
+        <a class="btn primary" href="https://github.com/OnTechnologyCo/ai-act-compliance-gate/releases/tag/v1.0.0">Use @v1 Action</a>
+        <a class="btn" href="https://github.com/OnTechnologyCo/ai-act-compliance-gate">GitHub</a>
+      </div>
+    </header>
+
+    <div class="row">
+      <button id="riskyBtn" class="primary">Load Risky Hiring AI Repo</button>
+      <button id="cleanBtn">Load Compliant AI Repo</button>
+    </div>
+
+    <div class="grid">
+      <div class="card">
+        <h2>Simulated Repository Manifest (package.json)</h2>
+        <textarea id="pkgInput" aria-label="package.json content"></textarea>
+        <h2>Simulated Source Code Snippet (src/app.js)</h2>
+        <textarea id="codeInput" aria-label="source snippet"></textarea>
+        <label style="font-size:12px;"><input id="discCheck" type="checkbox" /> Include AI_DISCLOSURE.md &amp; PRIVACY_POLICY.md</label>
+      </div>
+      <div class="card">
+        <h2>Live Compliance Gate Output</h2>
+        <div class="kpis">
+          <div class="kpi"><span>Score / Grade</span><strong id="scoreVal">—</strong></div>
+          <div class="kpi"><span>AIBOM SDKs</span><strong id="aibomVal">—</strong></div>
+          <div class="kpi"><span>Findings</span><strong id="findVal">—</strong></div>
+        </div>
+        <pre id="summaryPre"></pre>
+      </div>
+    </div>
+
+    <footer>
+      <span>&copy; 2026 OnTechnologyCo &middot; AI-Act &amp; KR-AI-Basic-Act Compliance Gate v1.0.0</span>
+      <span><a href="./llms.txt">llms.txt</a> &middot; <a href="https://github.com/OnTechnologyCo/ai-act-compliance-gate">Source</a></span>
+    </footer>
+  </div>
+
+  <script>
+    (function () {
+      'use strict';
+      const AI_PKGS = [
+        { name: 'openai', vendor: 'OpenAI' },
+        { name: '@anthropic-ai/sdk', vendor: 'Anthropic' },
+        { name: '@google/genai', vendor: 'Google' },
+        { name: 'langchain', vendor: 'LangChain' },
+        { name: '@modelcontextprotocol/sdk', vendor: 'MCP' }
+      ];
+      const HIGH_RISK_RE = /(?:biometric\w*|credit[_\s-]?scor\w*|resume[_\s-]?screen\w*|medical[_\s-]?diagnos\w*|고영향\s*AI|채용\s*심사)/i;
+      const SECRET_RE = /\b(?:sk-ant-[A-Za-z0-9_-]{20,}|sk-[A-Za-z0-9_-]{20,}|AIza[0-9A-Za-z_-]{30,})\b/;
+
+      const pkgInput = document.getElementById('pkgInput');
+      const codeInput = document.getElementById('codeInput');
+      const discCheck = document.getElementById('discCheck');
+      const scoreVal = document.getElementById('scoreVal');
+      const aibomVal = document.getElementById('aibomVal');
+      const findVal = document.getElementById('findVal');
+      const summaryPre = document.getElementById('summaryPre');
+
+      function runScan() {
+        const pkg = pkgInput.value || '';
+        const code = codeInput.value || '';
+        const aibom = AI_PKGS.filter(function (p) { return pkg.toLowerCase().includes(p.name.toLowerCase()); });
+        const findings = [];
+        if (SECRET_RE.test(code)) findings.push('[ERROR] AI_API_KEY_LEAK — Hardcoded AI provider key in src/app.js');
+        const hr = code.match(HIGH_RISK_RE);
+        if (hr) findings.push('[WARN] HIGH_RISK_AI_DOMAIN ("' + hr[0] + '") — EU AI Act Annex III / KR AI Basic Act Art. 33');
+        if (aibom.length && !discCheck.checked) {
+          findings.push('[ERROR] MISSING_AI_DISCLOSURE — EU AI Act Art. 50 / KR AI Basic Act Art. 31');
+          findings.push('[WARN] MISSING_PRIVACY_POLICY — GDPR / Korea PIPA');
+        }
+        const penalty = findings.reduce(function (s, f) { return s + (f.startsWith('[ERROR]') ? 25 : 10); }, 0);
+        const score = Math.max(0, 100 - penalty);
+        const grade = score >= 85 ? 'A' : (score >= 70 ? 'B' : (score >= 50 ? 'C' : 'F'));
+
+        scoreVal.textContent = score + '/100 (' + grade + ')';
+        aibomVal.textContent = String(aibom.length);
+        findVal.textContent = String(findings.length);
+        const lines = [
+          '## AI-Act & KR-AI-Basic-Act Compliance Gate Report',
+          'AIBOM: ' + (aibom.length ? aibom.map(function (a) { return a.name; }).join(', ') : 'None'),
+          '',
+          findings.length ? findings.join('\n') : 'PASS — Compliant with EU AI Act Art. 50 & Korea AI Basic Act baseline.'
+        ];
+        summaryPre.textContent = lines.join('\n');
+      }
+
+      function loadRisky() {
+        pkgInput.value = '{\n  "dependencies": {\n    "openai": "^4.70.0",\n    "@modelcontextprotocol/sdk": "^1.5.0"\n  }\n}';
+        codeInput.value = 'const apiKey = "sk-proj-1234567890abcdefghijklmnop";\n// Automated resume screening scorer';
+        discCheck.checked = false;
+        runScan();
+      }
+      function loadClean() {
+        pkgInput.value = '{\n  "dependencies": {\n    "@anthropic-ai/sdk": "^0.32.0"\n  }\n}';
+        codeInput.value = 'const apiKey = process.env.ANTHROPIC_API_KEY;\n// Documentation summarizer';
+        discCheck.checked = true;
+        runScan();
+      }
+
+      document.getElementById('riskyBtn').addEventListener('click', loadRisky);
+      document.getElementById('cleanBtn').addEventListener('click', loadClean);
+      pkgInput.addEventListener('input', runScan);
+      codeInput.addEventListener('input', runScan);
+      discCheck.addEventListener('change', runScan);
+      loadRisky();
+    })();
+  </script>
+</body>
+</html>

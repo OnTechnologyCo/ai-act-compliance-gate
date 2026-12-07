@@ -1,0 +1,27 @@
+name: 'AI-Act & KR-AI-Basic-Act Compliance Gate'
+description: '100% offline AIBOM generator and EU AI Act (Art. 50 / Annex III) + Korea AI Basic Act CI compliance gate for Pull Requests.'
+author: 'OnTechnologyCo'
+branding:
+  icon: 'shield'
+  color: 'blue'
+inputs:
+  target_dir:
+    description: 'Directory to scan (defaults to repository root).'
+    required: false
+    default: '.'
+  fail_on_error:
+    description: 'Fail the workflow if blocking compliance or secret-leak findings exist (true/false).'
+    required: false
+    default: 'false'
+outputs:
+  score:
+    description: 'Compliance readiness score (0-100).'
+  grade:
+    description: 'Compliance grade (A-F).'
+  aibom_count:
+    description: 'Number of detected AI SDKs/models in AIBOM.'
+  findings_count:
+    description: 'Number of compliance findings.'
+runs:
+  using: 'node20'
+  main: 'src/index.js'
